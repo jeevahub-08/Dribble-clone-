@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    {% load static %}
+    <title>Dribbble - Discover Creative Work</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+    <nav>
+        <h2>dribbble.</h2>
+
+        <div>
+            <a href="#">Inspiration</a>
+            <a href="#">Find Work</a>
+            <a href="#">Learn Design</a>
+            <a href="#">Go Pro</a>
+        </div>
+
+        <div>
+            <a href="#">Sign In</a>
+            <button>Sign Up</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <h1>Discover the World's Top Designers</h1>
+        <p>Explore creative work and get inspired by talented designers.</p>
+
+        <input type="text" placeholder="Search for inspiration...">
+        <button>Search</button>
+    </section>
+
+    <h2 class="heading">Explore Inspiring Designs</h2>
+
+    <section class="gallery">
+
+        {% for design in designs %}
+
+        <div class="card">
+            <img src="{{ design.image_url }}" alt="{{ design.title }}">
+            <h3>{{ design.title }}</h3>
+
+            <p>
+                By {{ design.designer_name }}
+                ❤️ {{ design.likes }}
+            </p>
+        </div>
+
+        {% empty %}
+
+        <h2>No designs available. Add designs from Admin!</h2>
+
+        {% endfor %}
+
+    </section>
+
+    <section class="hero">
+        <h2>Find Your Next Design Inspiration</h2>
+        <p>Join our creative community!</p>
+        <button>Join Dribbble</button>
+    </section>
+
+    <footer>
+        <h3>Designed by Jeevadhivyaa</h3>
+        <p>Saveetha Engineering College | CSE</p>
+        <p>© 2026 Dribbble Clone</p>
+    </footer>
+
+</body>
+</html>
+
+
